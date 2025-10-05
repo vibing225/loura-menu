@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Loura - Menu Digital Premium</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>Restaurant Loura</h1>
+                    <span class="tagline">Expérience Culinaire Premium</span>
+                </div>
+                <div class="header-actions">
+                    <button class="search-btn" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="favorites-btn" id="favoritesBtn">
+                        <i class="fas fa-heart"></i>
+                        <span class="favorites-count">0</span>
+                    </button>
+                    <button class="cart-btn" id="cartBtn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </button>
+                    <button class="burger-menu-btn" id="burgerMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Bar -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Rechercher des plats, ingrédients ou catégories...">
+            <button class="search-execute-btn" id="searchExecuteBtn">
+                <i class="fas fa-search"></i>
+            </button>
+            <button class="close-search" id="closeSearch">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2 class="hero-title">Expérience Culinaire Exquise</h2>
+            <p class="hero-subtitle">Découvrez notre menu soigneusement élaboré avec les meilleurs ingrédients et saveurs authentiques</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Plats Signature</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">5★</span>
+                    <span class="stat-label">Note Moyenne</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Ingrédients Frais</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Navigation -->
+    <nav class="category-nav" id="categoryNav">
+        <div class="container">
+            <div class="category-tabs">
+                <button class="category-tab active" data-category="all">
+                    <i class="fas fa-utensils"></i>
+                    Tous les Plats
+                </button>
+                <button class="category-tab" data-category="entrees">
+                    <i class="fas fa-seedling"></i>
+                    Entrées
+                </button>
+                <button class="category-tab" data-category="salades">
+                    <i class="fas fa-leaf"></i>
+                    Salades
+                </button>
+                <button class="category-tab" data-category="sandwiches">
+                    <i class="fas fa-hamburger"></i>
+                    Sandwiches
+                </button>
+                <button class="category-tab" data-category="burgers">
+                    <i class="fas fa-burger"></i>
+                    Burgers
+                </button>
+                <button class="category-tab" data-category="pizza">
+                    <i class="fas fa-pizza-slice"></i>
+                    Pizza
+                </button>
+                <button class="category-tab" data-category="plats">
+                    <i class="fas fa-drumstick-bite"></i>
+                    Plats Principaux
+                </button>
+                <button class="category-tab" data-category="boissons">
+                    <i class="fas fa-cocktail"></i>
+                    Boissons
+                </button>
+                <button class="category-tab" data-category="cocktails">
+                    <i class="fas fa-wine-glass-alt"></i>
+                    Cocktails
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+        <div class="mobile-menu-content">
+            <div class="mobile-menu-header">
+                <h3>Menu Categories</h3>
+                <button class="close-mobile-menu" id="closeMobileMenu">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="mobile-category-tabs">
+                <button class="mobile-category-tab active" data-category="all">
+                    <i class="fas fa-utensils"></i>
+                    Tous les Plats
+                </button>
+                <button class="mobile-category-tab" data-category="entrees">
+                    <i class="fas fa-seedling"></i>
+                    Entrées
+                </button>
+                <button class="mobile-category-tab" data-category="salades">
+                    <i class="fas fa-leaf"></i>
+                    Salades
+                </button>
+                <button class="mobile-category-tab" data-category="sandwiches">
+                    <i class="fas fa-hamburger"></i>
+                    Sandwiches
+                </button>
+                <button class="mobile-category-tab" data-category="burgers">
+                    <i class="fas fa-burger"></i>
+                    Burgers
+                </button>
+                <button class="mobile-category-tab" data-category="pizza">
+                    <i class="fas fa-pizza-slice"></i>
+                    Pizza
+                </button>
+                <button class="mobile-category-tab" data-category="plats">
+                    <i class="fas fa-drumstick-bite"></i>
+                    Plats Principaux
+                </button>
+                <button class="mobile-category-tab" data-category="boissons">
+                    <i class="fas fa-cocktail"></i>
+                    Boissons
+                </button>
+                <button class="mobile-category-tab" data-category="cocktails">
+                    <i class="fas fa-wine-glass-alt"></i>
+                    Cocktails
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Menu Grid -->
+            <div class="menu-grid" id="menuGrid">
+                <!-- ENTRÉES -->
+                <div class="menu-item" data-category="entrees" data-price="60000" data-tags="nem,viande,crevette,fromage">
+                    <div class="menu-item-image">
+                        <img src="images/WhatsApp Image 2025-10-04 at 11.36.20 PM.jpeg" alt="NEM" loading="lazy">
+                        <button class="favorite-btn" data-id="nem">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <div class="item-badge popular">Populaire</div>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="item-header">
+                            <h3 class="item-name">NEM (5 pièces)</h3>
+                            <span class="item-price">60,000 GNF</span>
+                        </div>
+                        <p class="item-description">Viande, Crevette, Fromage</p>
+                        <div class="item-details">
+                            <span class="prep-time"><i class="fas fa-clock"></i> 10 min</span>
+                            <span class="spice-level"><i class="fas fa-pepper-hot"></i> Doux</span>
+                        </div>
+                        <button class="add-to-order-btn">
+                            <i class="fas fa-plus"></i>
+                            Ajouter à la commande
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="entrees" data-price="70000" data-tags="beignet,crevette,croustillant">
+                    <div class="menu-item-image">
+                        <img src="images/WhatsApp Image 2025-10-04 at 11.36.18 PM.jpeg"Beignet Crevette" loading="lazy">
+                        <button class="favorite-btn" data-id="beignet-crevette">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="item-header">
+                            <h3 class="item-name">Beignet Crevette (8 pièces)</h3>
+                            <span class="item-price">70,000 GNF</span>
+                        </div>
+                        <p class="item-description">Croustillantes, sauce aigre doux</p>
+                        <div class="item-details">
+                            <span class="prep-time"><i class="fas fa-clock"></i> 12 min</span>
+                            <span class="spice-level"><i class="fas fa-pepper-hot"></i> Moyen</span>
+                        </div>
+                        <button class="add-to-order-btn">
+                            <i class="fas fa-plus"></i>
+                            Ajouter à la commande
+                        </button>
+                    </div>
+                </div>
+
+                <!-- More ENTRÉES -->
+                <div class="menu-item" data-category="entrees" data-price="60000" data-tags="mozzarella,fromage,croustillant">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1548340748-6d2b7d7da280?w=400&h=300&fit=crop" alt="Bâtonnets de mozzarella" loading="lazy">
+                        <button class="favorite-btn" data-id="mozzarella-batons">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="item-header">
+                            <h3 class="item-name">Bâtonnets de mozzarella (4 pièces)</h3>
+                            <span class="item-price">60,000 GNF</span>
+                        </div>
+                        <p class="item-description">Croustillantes, sauce cocktail</p>
+                        <div class="item-details">
+                            <span class="prep-time"><i class="fas fa-clock"></i> 8 min</span>
+                            <span class="spice-level"><i class="fas fa-pepper-hot"></i> Doux</span>
+                        </div>
+                        <button class="add-to-order-btn">
+                            <i class="fas fa-plus"></i>
+                            Ajouter à la commande
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="entrees" data-price="55000" data-tags="frites,fromage,jalapeno">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&h=300&fit=crop" alt="Frites au fromage" loading="lazy">
+                        <button class="favorite-btn" data-id="frites-fromage">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="item-header">
+                            <h3 class="item-name">Frites au fromage</h3>
+                            <span class="item-price">55,000 GNF</span>
+                        </div>
+                        <p class="item-description">Fromage, jalapeño</p>
+                        <div class="item-details">
+                            <span class="prep-time"><i class="fas fa-clock"></i> 6 min</span>
+                            <span class="spice-level"><i class="fas fa-pepper-hot"></i> Épicé</span>
+                        </div>
+                        <button class="add-to-order-btn">
+                            <i class="fas fa-plus"></i>
+                            Ajouter à la commande
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="entrees" data-price="70000" data-tags="ailes,poulet,bbq">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=400&h=300&fit=crop" alt="Ailes de poulet" loading="lazy">
+                        <button class="favorite-btn" data-id="ailes-poulet">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="item-header">
+                            <h3 class="item-name">AILES (8 pièces)</h3>
+                            <span class="item-price">70,000 GNF</span>
+                        </div>
+                        <p class="item-description">Croustillantes, sauce BBQ, sauce dynamite</p>
+                        <div class="item-details">
+                            <span class="prep-time"><i class="fas fa-clock"></i> 15 min</span>
+                            <span class="spice-level"><i class="fas fa-pepper-hot"></i> Épicé</span>
+                        </div>
+                        <button class="add-to-order-btn">
+                            <i class="fas fa-plus"></i>
+                            Ajouter à la commande
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SALADES -->
+            <div class="menu-grid">
+                <div class="menu-item" data-category="salades" data-price="60000" data-tags="salade,verte,laitue,tomate">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop" alt="Salade Verte" loading="lazy">
+                        <button class="favorite-btn" data-id="salade-verte">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <div class="item-badge healthy">Sain</div>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="item-header">
+                            <h3 class="item-name">Salade Verte</h3>
+                            <span class="item-price">60,000 GNF</span>
+                        </div>
+                        <p class="item-description">Laitue, tomate, oignon, concombre et sauce vinaigre</p>
+                        <div class="item-details">
+                            <span class="prep-time"><i class="fas fa-clock"></i> 5 min</span>
+                            <span class="dietary"><i class="fas fa-leaf"></i> Végétarien</span>
+                        </div>
+                        <button class="add-to-order-btn">
+                            <i class="fas fa-plus"></i>
+                            Ajouter à la commande
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="salades" data-price="90000" data-tags="cesar,poulet,parmesan">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1546793665-c74683f339c1?w=400&h=300&fit=crop" alt="Salade César" loading="lazy">
+                        <button class="favorite-btn" data-id="salade-cesar">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="item-header">
+                            <h3 class="item-name">Salade César</h3>
+                            <span class="item-price">90,000 GNF</span>
+                        </div>
+                        <p class="item-description">Laitue, tomate, croûtons, poulet grillé, Parmesan et sauce césar</p>
+                        <div class="item-details">
+                            <span class="prep-time"><i class="fas fa-clock"></i> 8 min</span>
+                            <span class="dietary"><i class="fas fa-drumstick-bite"></i> Avec Poulet</span>
+                        </div>
+                        <button class="add-to-order-btn">
+                            <i class="fas fa-plus"></i>
+                            Ajouter à la commande
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="salades" data-price="120000" data-tags="ciel,crevettes,avocat">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&h=300&fit=crop" alt="Salade Le Ciel" loading="lazy">
+                        <button class="favorite-btn" data-id="salade-ciel">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <div class="item-badge signature">Signature</div>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="item-header">
+                            <h3 class="item-name">Salade Le Ciel</h3>
+                            <span class="item-price">120,000 GNF</span>
+                        </div>
+                        <p class="item-description">Laitue, crevettes, avocat, tomate, concombre et sauce de citron</p>
+                        <div class="item-details">
+                            <span class="prep-time"><i class="fas fa-clock"></i> 10 min</span>
+                            <span class="dietary"><i class="fas fa-fish"></i> Fruits de mer</span>
+                        </div>
+                        <button class="add-to-order-btn">
+                            <i class="fas fa-plus"></i>
+                            Ajouter à la commande
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SANDWICHES -->
+            <div class="menu-grid">
+                <div class="menu-item" data-category="sandwiches" data-price="35000" data-tags="shawarma,poulet,ail">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=400&h=300&fit=crop" alt="Shawarma Poulet" loading="lazy">
+                        <button class="favorite-btn" data-id="shawarma-poulet">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <div class="item-badge popular">Populaire</div>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="item-header">
+                            <h3 class="item-name">Shawarma Poulet</h3>
+                            <span class="item-price">35,000 GNF</span>
+                        </div>
+                        <p class="item-description">Laitue, cornichons, frites, sauce ail</p>
+                        <div class="item-details">
+                            <span class="prep-time"><i class="fas fa-clock"></i> 8 min</span>
+                            <span class="spice-level"><i class="fas fa-pepper-hot"></i> Doux</span>
+                        </div>
+                        <button class="add-to-order-btn">
+                            <i class="fas fa-plus"></i>
+                            Ajouter à la commande
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="sandwiches" data-price="40000" data-tags="shawarma,viande,oriental">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=400&h=300&fit=crop" alt="Shawarma Viande" loading="lazy">
+                        <button class="favorite-btn" data-id="shawarma-viande">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="item-header">
+                            <h3 class="item-name">Shawarma Viande</h3>
+                            <span class="item-price">40,000 GNF</span>
+                        </div>
+                        <p class="item-description">Légumes biwaz, tomate, cornichons, sauce oriental</p>
+                        <div class="item-details">
+                            <span class="prep-time"><i class="fas fa-clock"></i> 10 min</span>
+                            <span class="spice-level"><i class="fas fa-pepper-hot"></i> Moyen</span>
+                        </div>
+                        <button class="add-to-order-btn">
+                            <i class="fas fa-plus"></i>
+                            Ajouter à la commande
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BURGERS -->
+            <div class="menu-grid">
+                <div class="menu-item" data-category="burgers" data-price="55000" data-tags="boeuf,classique,cheddar">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop" alt="Burger Bœuf Classique" loading="lazy">
+                        <button class="favorite-btn" data-id="burger-boeuf-classique">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="item-header">
+                            <h3 class="item-name">Burger de Bœuf Classique</h3>
+                            <span class="item-price">55,000 GNF</span>
+                        </div>
+                        <p class="item-description">120 gr de viande, laitue, tomate, oignon, cornichons, cheddar, et notre sauce spéciale</p>
+                        <div class="item-details">
+                            <span class="prep-time"><i class="fas fa-clock"></i> 12 min</span>
+                            <span class="spice-level"><i class="fas fa-pepper-hot"></i> Doux</span>
+                        </div>
+                        <button class="add-to-order-btn">
+                            <i class="fas fa-plus"></i>
+                            Ajouter à la commande
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="burgers" data-price="110000" data-tags="boeuf,ciel,signature,premium">
+                    <div class="menu-item-image">
+                        <img src="images/WhatsApp Image 2025-10-04 at 11.36.18 PM (1).jpeg" alt="Burger Le Ciel" loading="lazy">
+                        <button class="favorite-btn" data-id="burger-ciel-boeuf">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <div class="item-badge signature">Signature</div>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="item-header">
+                            <h3 class="item-name">Burger de Bœuf LE CIEL</h3>
+                            <span class="item-price">110,000 GNF</span>
+                        </div>
+                        <p class="item-description">240 gr viande, 2 pièces, galette de mozzarella, cheddar et notre sauce spéciale</p>
+                        <div class="item-details">
+                            <span class="prep-time"><i class="fas fa-clock"></i> 15 min</span>
+                            <span class="spice-level"><i class="fas fa-pepper-hot"></i> Moyen</span>
+                        </div>
+                        <button class="add-to-order-btn">
+                            <i class="fas fa-plus"></i>
+                            Ajouter à la commande
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PIZZA -->
+            <div class="menu-grid">
+                <div class="menu-item" data-category="pizza" data-price="90000" data-tags="margherita,tomate,fromage,basilic">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&h=300&fit=crop" alt="Pizza Margherita" loading="lazy">
+                        <button class="favorite-btn" data-id="pizza-margherita">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <div class="item-badge popular">Populaire</div>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="item-header">
+                            <h3 class="item-name">Pizza Margherita</h3>
+                            <span class="item-price">90,000 - 150,000 GNF</span>
+                        </div>
+                        <p class="item-description">Notre sauce rouge spéciale, fromage, origan</p>
+                        <div class="item-details">
+                            <span class="prep-time"><i class="fas fa-clock"></i> 15 min</span>
+                            <span class="dietary"><i class="fas fa-leaf"></i> Végétarien</span>
+                        </div>
+                        <button class="add-to-order-btn">
+                            <i class="fas fa-plus"></i>
+                            Ajouter à la commande
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="pizza" data-price="100000" data-tags="vegetarienne,legumes,fromage">
+                    <div class="menu-item-image">
+                        <img src="images/WhatsApp Image 2025-10-04 at 11.36.20 PM (1).jpeg" alt="Pizza Végétarienne" loading="lazy">
+                        <button class="favorite-btn" data-id="pizza-vegetarienne">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <div class="item-badge healthy">Sain</div>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="item-header">
+                            <h3 class="item-name">Pizza Végétarienne</h3>
+                            <span class="item-price">100,000 - 160,000 GNF</span>
+                        </div>
+                        <p class="item-description">Notre sauce rouge spéciale, fromage, maïs, poivron, olives noires, champignon</p>
+                        <div class="item-details">
+                            <span class="prep-time"><i class="fas fa-clock"></i> 15 min</span>
+                            <span class="dietary"><i class="fas fa-leaf"></i> Végétarien</span>
+                        </div>
+                        <button class="add-to-order-btn">
+                            <i class="fas fa-plus"></i>
+                            Ajouter à la commande
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="pizza" data-price="120000" data-tags="pepperoni,viande,fromage">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?w=400&h=300&fit=crop" alt="Pizza Pepperoni" loading="lazy">
+                        <button class="favorite-btn" data-id="pizza-pepperoni">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="item-header">
+                            <h3 class="item-name">Pizza Pepperoni</h3>
+                            <span class="item-price">120,000 - 180,000 GNF</span>
+                        </div>
+                        <p class="item-description">Notre sauce rouge spéciale, fromage, pepperoni</p>
+                        <div class="item-details">
+                            <span class="prep-time"><i class="fas fa-clock"></i> 15 min</span>
+                            <span class="spice-level"><i class="fas fa-pepper-hot"></i> Épicé</span>
+                        </div>
+                        <button class="add-to-order-btn">
+                            <i class="fas fa-plus"></i>
+                            Ajouter à la commande
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="pizza" data-price="120000" data-tags="bbq,poulet,fromage">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&h=300&fit=crop" alt="Pizza BBQ Poulet" loading="lazy">
+                        <button class="favorite-btn" data-id="pizza-bbq-poulet">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="item-header">
+                            <h3 class="item-name">Pizza BBQ Poulet</h3>
+                            <span class="item-price">120,000 - 180,000 GNF</span>
+                        </div>
+                        <p class="item-description">Sauce de BBQ, fromage, poulet grillé</p>
+                        <div class="item-details">
+                            <span class="prep-time"><i class="fas fa-clock"></i> 15 min</span>
+                            <span class="dietary"><i class="fas fa-drumstick-bite"></i> Avec Poulet</span>
+                        </div>
+                        <button class="add-to-order-btn">
+                            <i class="fas fa-plus"></i>
+                            Ajouter à la commande
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="pizza" data-price="120000" data-tags="viande,fromage">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=400&h=300&fit=crop" alt="Pizza Viande" loading="lazy">
+                        <button class="favorite-btn" data-id="pizza-viande">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="item-header">
+                            <h3 class="item-name">Pizza Viande</h3>
+                            <span class="item-price">120,000 - 180,000 GNF</span>
+                        </div>
+                        <p class="item-description">Notre sauce rouge spéciale, viande, fromage</p>
+                        <div class="item-details">
+                            <span class="prep-time"><i class="fas fa-clock"></i> 15 min</span>
+                            <span class="dietary"><i class="fas fa-drumstick-bite"></i> Avec Viande</span>
+                        </div>
+                        <button class="add-to-order-btn">
+                            <i class="fas fa-plus"></i>
+                            Ajouter à la commande
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="pizza" data-price="160000" data-tags="fruits,mer,crevettes,crabe">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=400&h=300&fit=crop" alt="Pizza Fruit de Mer" loading="lazy">
+                        <button class="favorite-btn" data-id="pizza-fruits-mer">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <div class="item-badge premium">Premium</div>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="item-header">
+                            <h3 class="item-name">Pizza Fruit de Mer</h3>
+                            <span class="item-price">160,000 - 210,000 GNF</span>
+                        </div>
+                        <p class="item-description">Notre sauce rouge spéciale, fromage, crevettes, crabe, calamar</p>
+                        <div class="item-details">
+                            <span class="prep-time"><i class="fas fa-clock"></i> 18 min</span>
+                            <span class="dietary"><i class="fas fa-fish"></i> Fruits de mer</span>
+                        </div>
+                        <button class="add-to-order-btn">
+                            <i class="fas fa-plus"></i>
+                            Ajouter à la commande
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="pizza" data-price="130000" data-tags="royal,dinde,legumes">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1594007654729-407eedc4be65?w=400&h=300&fit=crop" alt="Pizza Royal" loading="lazy">
+                        <button class="favorite-btn" data-id="pizza-royal">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <div class="item-badge signature">Signature</div>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="item-header">
+                            <h3 class="item-name">Pizza Royal</h3>
+                            <span class="item-price">130,000 - 190,000 GNF</span>
+                        </div>
+                        <p class="item-description">Notre sauce rouge spéciale, fromage, dinde, oignon, poivron, olives noires</p>
+                        <div class="item-details">
+                            <span class="prep-time"><i class="fas fa-clock"></i> 16 min</span>
+                            <span class="dietary"><i class="fas fa-drumstick-bite"></i> Avec Dinde</span>
+                        </div>
+                        <button class="add-to-order-btn">
+                            <i class="fas fa-plus"></i>
+                            Ajouter à la commande
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="pizza" data-price="120000" data-tags="poulet,fromage">
+                    <div class="menu-item-image">
+                        <img src="images/WhatsApp Image 2025-10-04 at 11.36.20 PM.jpeg" alt="Pizza Poulet" loading="lazy">
+                        <button class="favorite-btn" data-id="pizza-poulet">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="item-header">
+                            <h3 class="item-name">Pizza Poulet</h3>
+                            <span class="item-price">120,000 - 190,000 GNF</span>
+                        </div>
+                        <p class="item-description">Notre sauce rouge spéciale, poulet grillé, fromage</p>
+                        <div class="item-details">
+                            <span class="prep-time"><i class="fas fa-clock"></i> 15 min</span>
+                            <span class="dietary"><i class="fas fa-drumstick-bite"></i> Avec Poulet</span>
+                        </div>
+                        <button class="add-to-order-btn">
+                            <i class="fas fa-plus"></i>
+                            Ajouter à la commande
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOISSONS -->
+            <div class="menu-grid">
+                <div class="menu-item" data-category="boissons" data-price="70000" data-tags="mojito,menthe,citron">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=400&h=300&fit=crop" alt="Mojito" loading="lazy">
+                        <button class="favorite-btn" data-id="mojito-sans-alcool">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <div class="item-badge refreshing">Rafraîchissant</div>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="item-header">
+                            <h3 class="item-name">Mojito</h3>
+                            <span class="item-price">70,000 GNF</span>
+                        </div>
+                        <p class="item-description">Citron, feuille de menthe, sucre de canne, sprite</p>
+                        <div class="item-details">
+                            <span class="prep-time"><i class="fas fa-clock"></i> 5 min</span>
+                            <span class="dietary"><i class="fas fa-leaf"></i> Sans Alcool</span>
+                        </div>
+                        <button class="add-to-order-btn">
+                            <i class="fas fa-plus"></i>
+                            Ajouter à la commande
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="boissons" data-price="70000" data-tags="ciel,ananas,mangue">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1546171753-97d7676e4602?w=400&h=300&fit=crop" alt="Le Ciel Cocktail" loading="lazy">
+                        <button class="favorite-btn" data-id="cocktail-ciel">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <div class="item-badge signature">Signature</div>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="item-header">
+                            <h3 class="item-name">Le Ciel</h3>
+                            <span class="item-price">70,000 GNF</span>
+                        </div>
+                        <p class="item-description">Jus d'ananas, jus d'orange, fruit de passion, banane, mangue</p>
+                        <div class="item-details">
+                            <span class="prep-time"><i class="fas fa-clock"></i> 5 min</span>
+                            <span class="dietary"><i class="fas fa-leaf"></i> Sans Alcool</span>
+                        </div>
+                        <button class="add-to-order-btn">
+                            <i class="fas fa-plus"></i>
+                            Ajouter à la commande
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PLATS -->
+            <div class="menu-grid">
+                <div class="menu-item" data-category="plats" data-price="180000" data-tags="steak,champignons,premium">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&h=300&fit=crop" alt="Steak aux Champignons" loading="lazy">
+                        <button class="favorite-btn" data-id="steak-champignons">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <div class="item-badge premium">Premium</div>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="item-header">
+                            <h3 class="item-name">Steak aux Champignons</h3>
+                            <span class="item-price">180,000 GNF</span>
+                        </div>
+                        <p class="item-description">Steak grillé, sauce champignons, riz, frites, légume sauté, purée</p>
+                        <div class="item-details">
+                            <span class="prep-time"><i class="fas fa-clock"></i> 25 min</span>
+                            <span class="spice-level"><i class="fas fa-pepper-hot"></i> Moyen</span>
+                        </div>
+                        <button class="add-to-order-btn">
+                            <i class="fas fa-plus"></i>
+                            Ajouter à la commande
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="plats" data-price="220000" data-tags="gambas,fruits,mer,premium">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=400&h=300&fit=crop" alt="Gambas" loading="lazy">
+                        <button class="favorite-btn" data-id="gambas">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <div class="item-badge premium">Premium</div>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="item-header">
+                            <h3 class="item-name">Gambas</h3>
+                            <span class="item-price">220,000 GNF</span>
+                        </div>
+                        <p class="item-description">Gambas grillées et sautées avec légumes, riz, frites ou aloco, salade</p>
+                        <div class="item-details">
+                            <span class="prep-time"><i class="fas fa-clock"></i> 20 min</span>
+                            <span class="dietary"><i class="fas fa-fish"></i> Fruits de mer</span>
+                        </div>
+                        <button class="add-to-order-btn">
+                            <i class="fas fa-plus"></i>
+                            Ajouter à la commande
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COCKTAILS ALCOOLISÉS -->
+            <div class="menu-grid">
+                <div class="menu-item" data-category="cocktails" data-price="90000" data-tags="mojito,alcool,rhum">
+                    <div class="menu-item-image">
+                        <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=400&h=300&fit=crop" alt="Mojito Alcoolisé" loading="lazy">
+                        <button class="favorite-btn" data-id="mojito-alcool">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <div class="item-badge premium">Alcoolisé</div>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="item-header">
+                            <h3 class="item-name">Mojito Alcoolisé</h3>
+                            <span class="item-price">90,000 GNF</span>
+                        </div>
+                        <p class="item-description">Citron, feuille de menthe, sucre de canne, sprite, rhum</p>
+                        <div class="item-details">
+                            <span class="prep-time"><i class="fas fa-clock"></i> 5 min</span>
+                            <span class="dietary"><i class="fas fa-wine-glass-alt"></i> Alcoolisé</span>
+                        </div>
+                        <button class="add-to-order-btn">
+                            <i class="fas fa-plus"></i>
+                            Ajouter à la commande
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- No Results Message -->
+            <div class="no-results" id="noResults" style="display: none;">
+                <i class="fas fa-search"></i>
+                <h3>Aucun élément trouvé</h3>
+                <p>Essayez d'ajuster votre recherche ou parcourez nos catégories</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Favorites Sidebar -->
+    <div class="favorites-sidebar" id="favoritesSidebar">
+        <div class="favorites-header">
+            <h3>Vos Favoris</h3>
+            <button class="close-favorites" id="closeFavorites">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="favorites-content" id="favoritesContent">
+            <div class="empty-favorites">
+                <i class="fas fa-heart"></i>
+                <p>Aucun favori pour le moment</p>
+                <span>Appuyez sur l'icône cœur sur les plats que vous aimez</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Votre Commande</h3>
+            <button class="close-cart" id="closeCart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-content" id="cartContent">
+            <div class="empty-cart">
+                <i class="fas fa-shopping-cart"></i>
+                <p>Votre panier est vide</p>
+                <span>Ajoutez des plats pour commencer votre commande</span>
+            </div>
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display: none;">
+            <div class="cart-total">
+                <span class="total-label">Total:</span>
+                <span class="total-amount" id="totalAmount">0 GNF</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">
+                <i class="fab fa-whatsapp"></i>
+                Commander via WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Restaurant Loura</h4>
+                    <p>Expérience culinaire premium pour les restaurants modernes</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>📧 info@restaurantloura.com</p>
+                    <p>📱 +224 612 345 678</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Horaires</h4>
+                    <p>Lun-Dim: 11h00 - 23h00</p>
+                    <p>Cuisine ferme à 22h30</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Restaurant Loura. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
